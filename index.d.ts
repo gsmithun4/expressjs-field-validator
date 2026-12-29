@@ -34,6 +34,8 @@ export interface ParamBuilder {
   isArray(): ParamBuilder;
   /** Expect the field value to be an object. */
   isObject(): ParamBuilder;
+  /** Require at least one key or all keys in one nested group. */
+  anyOneIsRequired(keys: (string | string[])[]): ParamBuilder;
   /** Expect the field value to be a number. */
   isNumber(): ParamBuilder;
   /** Expect the field value to be a valid email address. */
