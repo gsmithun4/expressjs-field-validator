@@ -38,6 +38,7 @@ A powerful, lightweight Express.js middleware for validating request fields (bod
       - [isRequired()](#isrequired)
       - [isArray()](#isarray)
       - [isObject()](#isobject)
+      - [anyOneIsRequired(keys)](#anyoneisrequiredkeys)
       - [isNumber()](#isnumber)
       - [isEmail()](#isemail)
       - [isUUID()](#isuuid)
@@ -134,6 +135,20 @@ Field is mandatory
 Expects array
 ##### isObject()
 Expects object
+##### anyOneIsRequired(keys)
+Requires at least one listed key on the object to have a value. A nested
+array counts as one alternative and requires **all** its keys. Only
+`undefined`, `null` and `''` count as empty, so `0` and `false` are valid.
+
+```js
+param('address').isObject().anyOneIsRequired(['street', 'city', 'zip'])
+
+// Supply an email address, a phone number, or both parts of a name.
+param('contact').isObject()
+  .anyOneIsRequired(['email', 'phone', ['firstName', 'lastName']])
+  .sendErrorMessage('Provide an email, phone number or full name')
+```
+
 ##### isNumber()
 Expects number
 ##### isEmail()
